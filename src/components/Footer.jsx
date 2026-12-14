@@ -93,7 +93,15 @@ export default function Footer() {
         <div className={styles.bottom}>
           <span>
             &copy; {new Date().getFullYear()} {COMPANY.name}. All rights
-            reserved. &middot; Design &amp; Developed by Techomax Solution
+            reserved. &middot; Design &amp; Developed by{' '}
+            <a
+              href="https://techomaxsolution.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ textDecoration: 'underline' }}
+            >
+              Techomax Solution
+            </a>
           </span>
           <span>
             Quotations and commercial terms are subject to confirmation by the
