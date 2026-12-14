@@ -17,7 +17,7 @@
   gap: 1rem;
   max-width: var(--max-width);
   margin: 0 auto;
-  min-height: 84px;
+  min-height: 104px;
   padding: 0 1.25rem;
 }
 
@@ -29,7 +29,7 @@
 }
 
 .logo {
-  height: 76px;
+  height: 96px;
   width: auto;
 }
 

@@ -11,7 +11,7 @@
 }
 
 .logo {
-  height: 88px;
+  height: 112px;
   width: auto;
   margin-bottom: 1rem;
 }
@@ -74,6 +74,6 @@
     grid-template-columns: 1fr;
   }
   .logo {
-    height: 64px;
+    height: 80px;
   }
 }
