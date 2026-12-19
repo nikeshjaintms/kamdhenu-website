@@ -21,8 +21,8 @@ export default function RootLayout({ children }) {
   const orgSchema = getOrganizationSchema();
 
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}

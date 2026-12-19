@@ -132,7 +132,35 @@ export default async function ContactPage({ searchParams }) {
               </svg>
             </div>
           </div>
+        </div>
+      </section>
 
+      <section className="section" style={{ position: 'relative', overflow: 'hidden' }}>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 700"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid slice"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            pointerEvents: 'none',
+            zIndex: 0,
+          }}
+        >
+          <defs>
+            <pattern id="contactGrid" width="52" height="52" patternUnits="userSpaceOnUse">
+              <path d="M 52 0 L 0 0 0 52" stroke="#14539a" strokeOpacity="0.04" strokeWidth="1" />
+            </pattern>
+          </defs>
+          <rect width="1200" height="700" fill="url(#contactGrid)" />
+          <circle cx="140" cy="140" r="190" fill="#dbeafe" fillOpacity="0.35" />
+          <circle cx="1060" cy="540" r="210" fill="#fef3c7" fillOpacity="0.35" />
+        </svg>
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <div
             style={{
               display: 'grid',
@@ -181,6 +209,21 @@ export default async function ContactPage({ searchParams }) {
                 </a>
               </div>
             </aside>
+          </div>
+
+          <div className="card" style={{ marginTop: '1.75rem', padding: 0, overflow: 'hidden' }}>
+            <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--border-light)' }}>
+              <h2 style={{ margin: 0, fontSize: '1.15rem' }}>Our Location — Jhagadia, Gujarat</h2>
+            </div>
+            <iframe
+              title="Kamdhenu Industries Location Map"
+              src="https://maps.google.com/maps?q=Kamdhenu%20Khandsari%20Udhyog%2C%20Nr.%20Gumandev%20Temple%2C%20Rajpipla%20Rd%2C%20Jhagadia%2C%20Gujarat%20393001&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="320"
+              style={{ border: 0, display: 'block' }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
       </section>

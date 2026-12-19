@@ -44,7 +44,7 @@ export default function AboutPage() {
             gap: '2.5rem',
           }}
         >
-          <div style={{ flex: '1 1 420px', minWidth: 0 }}>
+          <div className="animate-fade-up" style={{ flex: '1 1 420px', minWidth: 0 }}>
             <nav className="breadcrumbs" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
               <span>/</span>
@@ -146,8 +146,32 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+      <section className="section" style={{ position: 'relative', overflow: 'hidden' }}>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 700"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid slice"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            pointerEvents: 'none',
+            zIndex: 0,
+          }}
+        >
+          <defs>
+            <pattern id="aboutGrid" width="52" height="52" patternUnits="userSpaceOnUse">
+              <path d="M 52 0 L 0 0 0 52" stroke="#14539a" strokeOpacity="0.04" strokeWidth="1" />
+            </pattern>
+          </defs>
+          <rect width="1200" height="700" fill="url(#aboutGrid)" />
+          <circle cx="120" cy="140" r="190" fill="#fef3c7" fillOpacity="0.35" />
+          <circle cx="1080" cy="520" r="210" fill="#dbeafe" fillOpacity="0.35" />
+        </svg>
+        <div className="container" style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           {/* Row 1: Minerals — Content Left, Image Right */}
           <div
             className="card"
@@ -231,6 +255,132 @@ export default function AboutPage() {
                   Request Rental Quote &rarr;
                 </Link>
               </div>
+            </div>
+          </div>
+
+          {/* Row 3: Warehouse & Storage — Content Left, Image Right */}
+          <div
+            className="card"
+            style={{
+              padding: 0,
+              overflow: 'hidden',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              alignItems: 'stretch',
+            }}
+          >
+            <div style={{ padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <span className="badge" style={{ marginBottom: '0.5rem', alignSelf: 'flex-start' }}>
+                Warehouse Division
+              </span>
+              <h2 style={{ marginTop: '0.25rem', marginBottom: '0.5rem' }}>Kamdhenu Warehouse &amp; Storage</h2>
+              <p style={{ color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+                Spacious industrial warehousing and material storage solutions in Jhagadia, Gujarat, supporting bulk inventory, construction materials, and logistics operations.
+              </p>
+              <ul style={{ margin: '0 0 1.25rem', paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.65 }}>
+                <li>Organized yard &amp; covered storage capacity</li>
+                <li>Convenient access near Rajpipla Rd, Jhagadia</li>
+                <li>Suitable for industrial &amp; construction stock</li>
+                <li>Flexible short-term and long-term arrangements</li>
+              </ul>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
+                <Link href="/contact" className="btn btn-primary">
+                  Enquire About Warehouse
+                </Link>
+              </div>
+            </div>
+            <img
+              src="/images/shuttering/Stacked%20Blue%20Steel%20Trusses%20in%20Warehouse.png"
+              alt="Kamdhenu Warehouse & Storage — Jhagadia, Gujarat"
+              style={{ width: '100%', height: '100%', minHeight: '280px', objectFit: 'cover', display: 'block' }}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-surface" style={{ borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)' }}>
+        <div className="container">
+          <h2 style={{ marginTop: 0, marginBottom: '0.5rem' }}>Why Choose {COMPANY.name}</h2>
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '680px', margin: '0 0 1.75rem' }}>
+            Built on long-term reliability, transparent specifications, and responsive local support.
+          </p>
+          <div className="grid-3">
+            <div className="card">
+              <h3 style={{ marginTop: 0, fontSize: '1.15rem' }}>Established Since 1975</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+                Nearly five decades of experience serving construction contractors, infrastructure projects, and industrial buyers across Gujarat.
+              </p>
+            </div>
+            <div className="card">
+              <h3 style={{ marginTop: 0, fontSize: '1.15rem' }}>Quality &amp; Transparency</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+                Clear brochure-reported silica sand composition (97.90% SiO₂) and maintained, pre-inspected shuttering materials before dispatch.
+              </p>
+            </div>
+            <div className="card">
+              <h3 style={{ marginTop: 0, fontSize: '1.15rem' }}>Flexible Supply &amp; Rentals</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+                Bulk truck loads, bagged silica sand, and daily, weekly, or monthly rental plans with delivery and pickup support from Jhagadia.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ position: 'relative', overflow: 'hidden' }}>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 500"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid slice"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            pointerEvents: 'none',
+            zIndex: 0,
+          }}
+        >
+          <defs>
+            <pattern id="industriesGrid" width="52" height="52" patternUnits="userSpaceOnUse">
+              <path d="M 52 0 L 0 0 0 52" stroke="#14539a" strokeOpacity="0.04" strokeWidth="1" />
+            </pattern>
+          </defs>
+          <rect width="1200" height="500" fill="url(#industriesGrid)" />
+          <circle cx="160" cy="120" r="180" fill="#dbeafe" fillOpacity="0.35" />
+          <circle cx="1040" cy="360" r="190" fill="#fef3c7" fillOpacity="0.35" />
+        </svg>
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+          <h2 style={{ marginTop: 0, marginBottom: '0.5rem' }}>Industries &amp; Projects We Serve</h2>
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '680px', margin: '0 0 1.75rem' }}>
+            From regional infrastructure builds to specialized industrial manufacturing, our two divisions support diverse project requirements.
+          </p>
+          <div className="grid-4">
+            <div className="card">
+              <h3 style={{ marginTop: 0, fontSize: '1.05rem' }}>Construction &amp; Civil</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Graded silica sand for concrete, plastering, and mortars alongside shuttering props and slab formwork rentals.
+              </p>
+            </div>
+            <div className="card">
+              <h3 style={{ marginTop: 0, fontSize: '1.05rem' }}>Industrial &amp; Foundry</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                High-purity silica sand (97.90% SiO₂ reported) with custom grain sizing for industrial and process applications.
+              </p>
+            </div>
+            <div className="card">
+              <h3 style={{ marginTop: 0, fontSize: '1.05rem' }}>Commercial &amp; Residential</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Cuplock systems, adjustable jacks, and clamps for multi-storey slab, beam, and column support.
+              </p>
+            </div>
+            <div className="card">
+              <h3 style={{ marginTop: 0, fontSize: '1.05rem' }}>Bulk &amp; Site Contractors</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Reliable bulk truck loads, bagged supply, and flexible daily, weekly, or monthly rental schedules.
+              </p>
             </div>
           </div>
         </div>
