@@ -1,0 +1,717 @@
+/* ==================== DB KIEPERS INSPIRED TEMPLATE ==================== */
+.red {
+  color: #41ABE1;
+}
+
+.pillCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.5rem 0.45rem 1.25rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #393185 0%, #00A0E3 100%);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 8px 22px rgba(0, 160, 227, 0.32);
+}
+
+.pillCta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.pillArrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #393185;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: transform 0.22s ease;
+}
+
+.pillCta:hover .pillArrow {
+  transform: translate(2px, -2px);
+}
+
+.pillCtaGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.68rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pillCtaGhost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+/* ==================== 1. HERO ==================== */
+.hero {
+  position: relative;
+  min-height: min(86vh, 760px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #141738;
+  color: #ffffff;
+}
+
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/shuttering/Blue%20Scaffolding%20Lattice%20Under%20Sunlight.png');
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 23, 56, 0.88) 0%,
+    rgba(57, 49, 133, 0.62) 52%,
+    rgba(0, 160, 227, 0.28) 100%
+  );
+  z-index: 1;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  padding: 5rem 0;
+}
+
+.heroTitle {
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+  max-width: 720px;
+}
+
+.heroDesc {
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  color: rgba(245, 243, 238, 0.85);
+  max-width: 520px;
+  margin: 0 0 2rem;
+  line-height: 1.65;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* ==================== MARQUEE TICKER ==================== */
+.marqueeWrap {
+  background: linear-gradient(90deg, #141738 0%, #393185 50%, #141738 100%);
+  color: #f4f7fb;
+  overflow: hidden;
+  padding: 0.95rem 0;
+  border-top: 1px solid rgba(65, 171, 225, 0.25);
+  border-bottom: 1px solid rgba(65, 171, 225, 0.25);
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marqueeWrap:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #e6f4fc;
+}
+
+.marqueeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00A0E3;
+  box-shadow: 0 0 10px rgba(0, 160, 227, 0.9);
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==================== 2. TWO-TONE DIVISION CARDS ==================== */
+.centerHead {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3rem;
+}
+
+.sectionTitle {
+  font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 0 0 0.75rem;
+  color: var(--text-primary);
+}
+
+.sectionSubtitle {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.excelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.excelCard {
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: #f0ede6;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+}
+
+.excelCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+}
+
+.excelTop {
+  position: relative;
+  padding: 1.75rem 1.75rem 0;
+  background: linear-gradient(180deg, #f3f1eb 0%, #e7e3da 100%);
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.excelTopLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #393185;
+  margin-bottom: 1rem;
+  z-index: 2;
+}
+
+.excelTopLabelRed {
+  color: #00A0E3;
+}
+
+.excelImg {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 14px 14px 0 0;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.excelCard:hover .excelImg {
+  transform: scale(1.06);
+}
+
+.excelSandBox {
+  width: 100%;
+  height: 190px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(135deg, #d8c39a 0%, #b89864 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #2f2411;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.excelCard:hover .excelSandBox {
+  transform: scale(1.04);
+}
+
+.excelBottomGreen {
+  padding: 1.65rem 1.75rem;
+  background: #1c1b47;
+  color: #f4f7fb;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.excelBottomRed {
+  padding: 1.65rem 1.75rem;
+  background: linear-gradient(135deg, #393185 0%, #00A0E3 100%);
+  color: #ffffff;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.excelDesc {
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.55;
+  opacity: 0.92;
+}
+
+.excelArrow {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.excelCard:hover .excelArrow {
+  transform: translate(4px, -4px);
+}
+
+.excelLink {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.excelLink svg {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.excelCard:hover .excelLink svg {
+  transform: translateX(5px);
+}
+
+/* ==================== 3. SPLIT FEATURE ROW ==================== */
+.splitRow {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.splitMedia {
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  box-shadow: var(--shadow-md);
+}
+
+.splitMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.splitMedia:hover img {
+  transform: scale(1.05);
+}
+
+/* ==================== 4. ASYMMETRIC COLLAGE ==================== */
+.collageGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.collageLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.collageImgSmall {
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  box-shadow: var(--shadow-sm);
+}
+
+.collageImgTall {
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-md);
+}
+
+.collageImgSmall img,
+.collageImgTall img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collageImgSmall:hover img,
+.collageImgTall:hover img {
+  transform: scale(1.05);
+}
+
+/* ==================== 5. QUALITY CARDS (CERTIFICATE STYLE) ==================== */
+.certGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.certCard {
+  background: #ffffff;
+  border: 1px solid rgba(20, 23, 56, 0.08);
+  border-radius: 20px;
+  padding: 2rem 1.75rem;
+  text-align: left;
+  box-shadow: 0 10px 28px rgba(20, 23, 56, 0.06);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+.certCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(20, 23, 56, 0.12);
+}
+
+.certValueRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.certValue {
+  font-family: var(--font-display), sans-serif;
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: #141738;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.certUnit {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #00A0E3;
+}
+
+.certDivider {
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: #393185;
+  margin: 1.1rem 0 0.85rem;
+}
+
+.certLabel {
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.certMeta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+}
+
+/* ==================== 6. DIAGONAL DARK GREEN BAND ==================== */
+.diagonalBand {
+  background: linear-gradient(160deg, #141738 0%, #262262 60%, #141738 100%);
+  color: #f4f7fb;
+  padding: 7rem 0;
+  clip-path: polygon(0 4vw, 100% 0, 100% calc(100% - 4vw), 0 100%);
+  margin: 2rem 0;
+}
+
+.caseGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 4.5rem;
+}
+
+.caseCard {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: #ffffff;
+  background: #122015;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.caseCard:hover {
+  transform: translateY(-6px);
+}
+
+.caseCardImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.caseCard:hover .caseCardImg {
+  transform: scale(1.07);
+  opacity: 0.86;
+}
+
+.caseCardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 23, 56, 0.12) 0%, rgba(20, 23, 56, 0.92) 100%);
+}
+
+.caseCardBody {
+  position: relative;
+  z-index: 2;
+}
+
+.caseTag {
+  display: inline-block;
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+  background: #00A0E3;
+  margin-bottom: 0.65rem;
+}
+
+.caseTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+
+.caseDesc {
+  font-size: 0.84rem;
+  color: rgba(245, 243, 238, 0.82);
+  margin: 0;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-top: 2.5rem;
+  margin-top: 3.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.statNum {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.05;
+}
+
+.statLabel {
+  font-size: 0.88rem;
+  color: rgba(245, 243, 238, 0.72);
+  margin-top: 0.35rem;
+}
+
+/* ==================== 7. DARK BENTO "WHY CHOOSE" ==================== */
+.bentoBox {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(65, 171, 225, 0.06) 0px,
+      rgba(65, 171, 225, 0.06) 1px,
+      transparent 1px,
+      transparent 88px
+    ),
+    linear-gradient(145deg, #141738 0%, #2b266d 100%);
+  color: #f4f7fb;
+  border-radius: 28px;
+  padding: 3.5rem 3rem;
+  box-shadow: var(--shadow-md);
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+}
+
+.bentoItem {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 1.75rem;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.bentoItem:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.bentoIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #00A0E3;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.bentoTitle {
+  font-size: 1.22rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: #ffffff;
+}
+
+.bentoDesc {
+  font-size: 0.9rem;
+  color: rgba(245, 243, 238, 0.78);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ==================== 8. FINAL CTA CARD ==================== */
+.ctaCard {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 4rem 2.5rem;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #141738 0%, #393185 100%);
+  box-shadow: var(--shadow-md);
+}
+
+.ctaCardBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+}
+
+.ctaCardBody {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .excelGrid {
+    grid-template-columns: 1fr;
+  }
+  .caseGrid,
+  .certGrid,
+  .statsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .splitRow,
+  .collageGrid,
+  .bentoGrid {
+    grid-template-columns: 1fr;
+  }
+  .bentoBox {
+    padding: 2.25rem 1.5rem;
+  }
+  .diagonalBand {
+    padding: 5.5rem 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .caseGrid,
+  .certGrid,
+  .statsRow {
+    grid-template-columns: 1fr;
+  }
+  .ctaCard {
+    padding: 3rem 1.5rem;
+  }
+}

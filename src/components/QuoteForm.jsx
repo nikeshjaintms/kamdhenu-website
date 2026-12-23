@@ -116,27 +116,29 @@ export default function QuoteForm({ initialBusiness = 'minerals', initialProduct
       </div>
 
       {business === 'minerals' ? (
-        <div className="grid-3" style={{ marginBottom: '1rem' }}>
-          <div>
-            <label htmlFor="volume" style={labelStyle}>Estimated Volume</label>
-            <input
-              id="volume"
-              name="volume"
-              type="text"
-              placeholder="e.g., 20 MT or Need guidance"
-              style={inputStyle}
-            />
-          </div>
-          <div>
-            <label htmlFor="application" style={labelStyle}>Intended Application</label>
-            <select id="application" name="application" style={inputStyle} defaultValue="">
-              <option value="">Need guidance</option>
-              <option value="Construction">Construction</option>
-              <option value="Glass manufacturing">Glass manufacturing</option>
-              <option value="Foundry moulds and castings">Foundry moulds and castings</option>
-              <option value="Water filtration">Water filtration</option>
-              <option value="Ceramic production">Ceramic production</option>
-            </select>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1rem' }}>
+          <div className="grid-2" style={{ gap: '1rem' }}>
+            <div>
+              <label htmlFor="volume" style={labelStyle}>Estimated Volume</label>
+              <input
+                id="volume"
+                name="volume"
+                type="text"
+                placeholder="e.g., 20 MT or Need guidance"
+                style={inputStyle}
+              />
+            </div>
+            <div>
+              <label htmlFor="application" style={labelStyle}>Intended Application</label>
+              <select id="application" name="application" style={inputStyle} defaultValue="">
+                <option value="">Need guidance</option>
+                <option value="Construction">Construction</option>
+                <option value="Glass manufacturing">Glass manufacturing</option>
+                <option value="Foundry moulds and castings">Foundry moulds and castings</option>
+                <option value="Water filtration">Water filtration</option>
+                <option value="Ceramic production">Ceramic production</option>
+              </select>
+            </div>
           </div>
           <div>
             <label htmlFor="packaging" style={labelStyle}>Supply / Packaging</label>
@@ -168,19 +170,21 @@ export default function QuoteForm({ initialBusiness = 'minerals', initialProduct
               ))}
             </div>
           </div>
-          <div className="grid-3">
-            <div>
-              <label htmlFor="rentalStart" style={labelStyle}>Rental Start Date</label>
-              <input id="rentalStart" name="rentalStart" type="date" style={inputStyle} />
-            </div>
-            <div>
-              <label htmlFor="rentalEnd" style={labelStyle}>Rental End Date</label>
-              <input id="rentalEnd" name="rentalEnd" type="date" style={inputStyle} />
-              {state.fieldErrors?.rentalEnd && (
-                <p style={{ color: 'var(--danger)', fontSize: '0.85rem', margin: '0.25rem 0 0' }}>
-                  {state.fieldErrors.rentalEnd[0]}
-                </p>
-              )}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div className="grid-2" style={{ gap: '1rem' }}>
+              <div>
+                <label htmlFor="rentalStart" style={labelStyle}>Rental Start Date</label>
+                <input id="rentalStart" name="rentalStart" type="date" style={inputStyle} />
+              </div>
+              <div>
+                <label htmlFor="rentalEnd" style={labelStyle}>Rental End Date</label>
+                <input id="rentalEnd" name="rentalEnd" type="date" style={inputStyle} />
+                {state.fieldErrors?.rentalEnd && (
+                  <p style={{ color: 'var(--danger)', fontSize: '0.85rem', margin: '0.25rem 0 0' }}>
+                    {state.fieldErrors.rentalEnd[0]}
+                  </p>
+                )}
+              </div>
             </div>
             <div>
               <label htmlFor="deliveryType" style={labelStyle}>Delivery / Pickup</label>

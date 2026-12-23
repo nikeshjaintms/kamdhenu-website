@@ -34,7 +34,7 @@ export default function Header() {
             alt="Kamdhenu Industries"
             className={styles.logo}
             width={180}
-            height={44}
+            height={58}
           />
         </Link>
 

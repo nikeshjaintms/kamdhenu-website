@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
 import ContactActions from '@/components/ContactActions';
+import { Reveal } from '@/components/Reveal';
 import { COMPANY } from '@/content/company';
 import { MINERALS } from '@/content/minerals';
 import { SHUTTERING } from '@/content/shuttering';
@@ -11,6 +13,43 @@ export const metadata = buildMetadata({
     'Learn about Kamdhenu Industries, established in 1975 in Jhagadia, Gujarat, operating Kamdhenu Minerals and Kamdhenu Shuttering Store.',
   path: '/about',
 });
+
+const PILLARS = [
+  {
+    num: '01',
+    title: 'Established Legacy (Since 1975)',
+    desc: 'Nearly five decades of experience serving construction contractors, infrastructure projects, and industrial buyers across Gujarat.',
+  },
+  {
+    num: '02',
+    title: 'Quality & Transparency',
+    desc: 'Clear brochure-reported silica sand composition (97.90% SiO₂) and maintained, pre-inspected shuttering materials before dispatch.',
+  },
+  {
+    num: '03',
+    title: 'Flexible Supply & Rentals',
+    desc: 'Bulk truck loads, bagged silica sand, and daily, weekly, or monthly rental plans with delivery and pickup support from Jhagadia.',
+  },
+];
+
+const INDUSTRIES = [
+  {
+    title: 'Construction & Civil',
+    desc: 'Graded silica sand for concrete, plastering, and mortars alongside shuttering props and slab formwork rentals.',
+  },
+  {
+    title: 'Industrial & Foundry',
+    desc: 'High-purity silica sand (97.90% SiO₂ reported) with custom grain sizing for industrial and process applications.',
+  },
+  {
+    title: 'Commercial & Residential',
+    desc: 'Cuplock systems, adjustable jacks, and clamps for multi-storey slab, beam, and column support.',
+  },
+  {
+    title: 'Bulk & Site Contractors',
+    desc: 'Reliable bulk truck loads, bagged supply, and flexible daily, weekly, or monthly rental schedules.',
+  },
+];
 
 export default function AboutPage() {
   const breadcrumb = getBreadcrumbSchema([
@@ -24,384 +63,269 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
-      <section
-        className="section section-surface"
-        style={{
-          backgroundImage:
-            "linear-gradient(135deg, rgba(248, 250, 252, 0.92) 0%, rgba(241, 245, 249, 0.88) 100%), url('/images/shuttering/Blue%20Steel%20Scaffolding%20Stack.png')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
+      <PageHero
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'About' },
+        ]}
+        eyebrow={COMPANY.establishedStatement}
+        title={`About ${COMPANY.name}`}
+        subtitle={`Based in ${COMPANY.locationShort}, ${COMPANY.name} brings together focused divisions serving construction, infrastructure, and industrial buyers: ${MINERALS.name}, ${SHUTTERING.name}, and Kamdhenu Warehouse & Storage.`}
+        image="/images/shuttering/Blue%20Steel%20Scaffolding%20Stack.png"
       >
-        <div
-          className="container"
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '2.5rem',
-          }}
-        >
-          <div className="animate-fade-up" style={{ flex: '1 1 420px', minWidth: 0 }}>
-            <nav className="breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span>/</span>
-              <span>About</span>
-            </nav>
-            <span className="badge">{COMPANY.establishedStatement}</span>
-            <h1 style={{ fontSize: '2.25rem', margin: '0.75rem 0 1rem' }}>
-              About {COMPANY.name}
-            </h1>
-            <p style={{ maxWidth: '640px', color: 'var(--text-secondary)', fontSize: '1.08rem', margin: 0 }}>
-              Based in {COMPANY.locationShort}, {COMPANY.name} brings together two
-              focused divisions serving construction, infrastructure, and
-              industrial buyers: {MINERALS.name} and {SHUTTERING.name}.
-            </p>
-          </div>
+        <ContactActions dark />
+      </PageHero>
 
-          <div
-            aria-hidden="true"
-            style={{
-              flex: '0 1 340px',
-              display: 'flex',
-              justifyContent: 'center',
-              margin: '0 auto',
-            }}
-          >
-            <svg
-              viewBox="0 0 360 260"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              style={{ width: '100%', maxWidth: '340px', height: 'auto' }}
+      {/* ==================== DIVISIONS (FULL ORIGINAL CONTENT) ==================== */}
+      <section className="section">
+        <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+          {/* Row 1: Minerals */}
+          <Reveal>
+            <div
+              className="card"
+              style={{
+                padding: 0,
+                overflow: 'hidden',
+                borderRadius: '24px',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                alignItems: 'stretch',
+                background: '#1c1b47',
+                color: '#f4f7fb',
+                borderColor: 'rgba(65, 171, 225, 0.25)',
+              }}
             >
-              {/* Subtle background glow */}
-              <circle cx="180" cy="130" r="110" fill="#dbeafe" fillOpacity="0.45" />
-              <circle cx="235" cy="95" r="68" fill="#fef3c7" fillOpacity="0.55" />
-
-              {/* Scaffolding / Shuttering structure (right/back) */}
-              <g stroke="#14539a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="175" y="48" width="120" height="156" rx="4" fill="#eff6ff" fillOpacity="0.7" />
-                <line x1="175" y1="100" x2="295" y2="100" />
-                <line x1="175" y1="152" x2="295" y2="152" />
-                <line x1="235" y1="48" x2="235" y2="204" />
-                {/* Diagonal bracing */}
-                <line x1="175" y1="48" x2="235" y2="100" strokeOpacity="0.45" strokeWidth="2" />
-                <line x1="235" y1="100" x2="295" y2="152" strokeOpacity="0.45" strokeWidth="2" />
-                <line x1="295" y1="48" x2="235" y2="100" strokeOpacity="0.45" strokeWidth="2" />
-                {/* Base plates */}
-                <line x1="165" y1="204" x2="185" y2="204" strokeWidth="4" />
-                <line x1="225" y1="204" x2="245" y2="204" strokeWidth="4" />
-                <line x1="285" y1="204" x2="305" y2="204" strokeWidth="4" />
-              </g>
-
-              {/* Silica Sand / Minerals mound & crystals (left/front) */}
-              <path
-                d="M42 204 L112 112 L182 204 Z"
-                fill="#f5e6c8"
-                stroke="#b47b2b"
-                strokeWidth="3"
-                strokeLinejoin="round"
+              <div style={{ padding: '2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                <span className="badge" style={{ background: 'rgba(0,160,227,0.2)', color: '#7cd4f7', alignSelf: 'flex-start', marginBottom: '0.75rem' }}>
+                  Minerals Division
+                </span>
+                <h2 style={{ margin: '0 0 0.75rem', fontSize: '1.85rem', color: '#ffffff' }}>
+                  {MINERALS.name}
+                </h2>
+                <p style={{ color: '#dbe3ee', margin: '0 0 1.25rem' }}>{MINERALS.intro}</p>
+                <ul style={{ margin: '0 0 1.5rem', paddingLeft: '1.2rem', color: '#cbd5e1', fontSize: '0.95rem', lineHeight: 1.75 }}>
+                  <li>Construction &amp; industrial silica sand grades</li>
+                  <li>Custom grain sizing available on request</li>
+                  <li>Bulk truck loads &amp; bagged supply options</li>
+                  <li>97.90% SiO₂ brochure-reported composition</li>
+                </ul>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
+                  <Link href="/minerals" className="btn btn-primary">
+                    Visit Minerals
+                  </Link>
+                  <Link href="/minerals/silica-sand" className="btn btn-outline-light">
+                    Silica Sand Specs
+                  </Link>
+                  <Link href="/quality" style={{ fontSize: '0.9rem', fontWeight: 600, color: '#41ABE1', marginLeft: '0.25rem' }}>
+                    View Quality Data →
+                  </Link>
+                </div>
+              </div>
+              <img
+                src="/images/shuttering/Blue%20Metal%20Grating%20Warehouse%20Yard.png"
+                alt="Kamdhenu Minerals — Silica Sand Supply & Processing"
+                style={{ width: '100%', height: '100%', minHeight: '300px', objectFit: 'cover', display: 'block' }}
               />
-              <path
-                d="M112 112 L145 204 L182 204 Z"
-                fill="#ead0a0"
-                fillOpacity="0.65"
-              />
-              {/* Mineral crystal facets */}
-              <polygon
-                points="90,92 104,72 118,92 104,108"
-                fill="#ffffff"
-                stroke="#14539a"
-                strokeWidth="2.5"
-                strokeLinejoin="round"
-              />
-              <polygon
-                points="62,130 72,116 82,130 72,142"
-                fill="#dbeafe"
-                stroke="#14539a"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              />
+            </div>
+          </Reveal>
 
-              {/* Ground line */}
-              <line x1="30" y1="204" x2="330" y2="204" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />
+          {/* Row 2: Shuttering Store */}
+          <Reveal delay={100}>
+            <div
+              className="card"
+              style={{
+                padding: 0,
+                overflow: 'hidden',
+                borderRadius: '24px',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                alignItems: 'stretch',
+                background: 'linear-gradient(135deg, #393185 0%, #00A0E3 100%)',
+                color: '#ffffff',
+                borderColor: 'transparent',
+              }}
+            >
+              <img
+                src="/images/shuttering/Symmetrical%20Industrial%20Scaffolding%20Interior.png"
+                alt="Kamdhenu Shuttering Store — Scaffolding & Formwork Rentals"
+                style={{ width: '100%', height: '100%', minHeight: '300px', objectFit: 'cover', display: 'block' }}
+              />
+              <div style={{ padding: '2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                <span className="badge" style={{ background: 'rgba(255,255,255,0.2)', color: '#ffffff', alignSelf: 'flex-start', marginBottom: '0.75rem' }}>
+                  Rentals Division
+                </span>
+                <h2 style={{ margin: '0 0 0.75rem', fontSize: '1.85rem', color: '#ffffff' }}>
+                  {SHUTTERING.name}
+                </h2>
+                <p style={{ color: 'rgba(255,255,255,0.92)', margin: '0 0 1.25rem' }}>{SHUTTERING.intro}</p>
+                <ul style={{ margin: '0 0 1.5rem', paddingLeft: '1.2rem', color: 'rgba(255,255,255,0.9)', fontSize: '0.95rem', lineHeight: 1.75 }}>
+                  <li>12+ shuttering &amp; scaffolding rental products</li>
+                  <li>Props, cuplock, ledgers, jacks &amp; clamps</li>
+                  <li>Maintained and inspected before dispatch</li>
+                  <li>Daily, weekly &amp; monthly rental plans</li>
+                </ul>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+                  <Link href="/shuttering-store" className="btn btn-secondary">
+                    Explore Store
+                  </Link>
+                  <Link href="/shuttering-store/props" className="btn btn-outline-light">
+                    Shuttering Props
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </Reveal>
 
-              {/* Heritage badge */}
-              <rect x="130" y="216" width="100" height="26" rx="13" fill="#14539a" />
-              <text
-                x="180"
-                y="233"
-                textAnchor="middle"
-                fill="#ffffff"
-                fontSize="11"
-                fontWeight="600"
-                fontFamily="system-ui, sans-serif"
-              >
-                EST. 1975
-              </text>
-            </svg>
-          </div>
+          {/* Row 3: Warehouse & Storage */}
+          <Reveal delay={160}>
+            <div
+              className="card"
+              style={{
+                padding: 0,
+                overflow: 'hidden',
+                borderRadius: '24px',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                alignItems: 'stretch',
+                background: '#ffffff',
+              }}
+            >
+              <div style={{ padding: '2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                <span className="badge" style={{ alignSelf: 'flex-start', marginBottom: '0.75rem' }}>
+                  Warehouse Division
+                </span>
+                <h2 style={{ margin: '0 0 0.75rem', fontSize: '1.85rem', color: '#141738' }}>
+                  Kamdhenu Warehouse &amp; Storage
+                </h2>
+                <p style={{ color: 'var(--text-secondary)', margin: '0 0 1.5rem' }}>
+                  Organized yard and covered warehousing in {COMPANY.locationShort} for
+                  bulk inventory, construction materials, and flexible short- or
+                  long-term logistics support.
+                </p>
+                <div>
+                  <Link href="/contact" className="btn btn-primary">
+                    Enquire About Warehouse
+                  </Link>
+                </div>
+              </div>
+              <img
+                src="/images/shuttering/Stacked%20Blue%20Steel%20Trusses%20in%20Warehouse.png"
+                alt="Kamdhenu Warehouse & Storage"
+                style={{ width: '100%', height: '100%', minHeight: '300px', objectFit: 'cover', display: 'block' }}
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="section" style={{ position: 'relative', overflow: 'hidden' }}>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1200 700"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            pointerEvents: 'none',
-            zIndex: 0,
-          }}
-        >
-          <defs>
-            <pattern id="aboutGrid" width="52" height="52" patternUnits="userSpaceOnUse">
-              <path d="M 52 0 L 0 0 0 52" stroke="#14539a" strokeOpacity="0.04" strokeWidth="1" />
-            </pattern>
-          </defs>
-          <rect width="1200" height="700" fill="url(#aboutGrid)" />
-          <circle cx="120" cy="140" r="190" fill="#fef3c7" fillOpacity="0.35" />
-          <circle cx="1080" cy="520" r="210" fill="#dbeafe" fillOpacity="0.35" />
-        </svg>
-        <div className="container" style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-          {/* Row 1: Minerals — Content Left, Image Right */}
-          <div
-            className="card"
-            style={{
-              background: 'var(--bg-sand)',
-              borderColor: 'var(--border-sand)',
-              padding: 0,
-              overflow: 'hidden',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              alignItems: 'stretch',
-            }}
-          >
-            <div style={{ padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <span className="badge badge-sand" style={{ marginBottom: '0.5rem', alignSelf: 'flex-start' }}>
-                Minerals Division
-              </span>
-              <h2 style={{ marginTop: '0.25rem', marginBottom: '0.5rem' }}>{MINERALS.name}</h2>
-              <p style={{ color: 'var(--text-secondary)', marginBottom: '1rem' }}>{MINERALS.intro}</p>
-              <ul style={{ margin: '0 0 1.25rem', paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.65 }}>
-                <li>Construction &amp; industrial silica sand grades</li>
-                <li>Custom grain sizing available on request</li>
-                <li>Bulk truck loads &amp; bagged supply options</li>
-                <li>97.90% SiO₂ brochure-reported composition</li>
-              </ul>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
-                <Link href="/minerals" className="btn btn-primary">
-                  Visit Minerals
-                </Link>
-                <Link href="/minerals/silica-sand" className="btn btn-secondary">
-                  Silica Sand Specs
-                </Link>
-                <Link href="/quality" style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--accent-primary)', marginLeft: '0.25rem' }}>
-                  View Quality Data &rarr;
-                </Link>
-              </div>
-            </div>
-            <img
-              src="/images/shuttering/Blue%20Metal%20Grating%20Warehouse%20Yard.png"
-              alt="Kamdhenu Minerals — Silica Sand Supply & Processing"
-              style={{ width: '100%', height: '100%', minHeight: '280px', objectFit: 'cover', display: 'block' }}
-            />
-          </div>
-
-          {/* Row 2: Shuttering Store — Image Left, Content Right */}
-          <div
-            className="card"
-            style={{
-              padding: 0,
-              overflow: 'hidden',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              alignItems: 'stretch',
-            }}
-          >
-            <img
-              src="/images/shuttering/Symmetrical%20Industrial%20Scaffolding%20Interior.png"
-              alt="Kamdhenu Shuttering Store — Scaffolding & Formwork Rentals"
-              style={{ width: '100%', height: '100%', minHeight: '280px', objectFit: 'cover', display: 'block' }}
-            />
-            <div style={{ padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <span className="badge" style={{ marginBottom: '0.5rem', alignSelf: 'flex-start' }}>
-                Rentals Division
-              </span>
-              <h2 style={{ marginTop: '0.25rem', marginBottom: '0.5rem' }}>{SHUTTERING.name}</h2>
-              <p style={{ color: 'var(--text-secondary)', marginBottom: '1rem' }}>{SHUTTERING.intro}</p>
-              <ul style={{ margin: '0 0 1.25rem', paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.65 }}>
-                <li>12+ shuttering &amp; scaffolding rental products</li>
-                <li>Adjustable steel props, cuplock, jacks &amp; clamps</li>
-                <li>Daily, weekly, and monthly rental flexibility</li>
-                <li>Bulk quantities with delivery &amp; pickup support</li>
-              </ul>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
-                <Link href="/shuttering-store" className="btn btn-primary">
-                  Visit Shuttering Store
-                </Link>
-                <Link href="/shuttering-store/props" className="btn btn-secondary">
-                  Steel Props
-                </Link>
-                <Link href="/contact?business=shuttering" style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--accent-primary)', marginLeft: '0.25rem' }}>
-                  Request Rental Quote &rarr;
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Row 3: Warehouse & Storage — Content Left, Image Right */}
-          <div
-            className="card"
-            style={{
-              padding: 0,
-              overflow: 'hidden',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              alignItems: 'stretch',
-            }}
-          >
-            <div style={{ padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <span className="badge" style={{ marginBottom: '0.5rem', alignSelf: 'flex-start' }}>
-                Warehouse Division
-              </span>
-              <h2 style={{ marginTop: '0.25rem', marginBottom: '0.5rem' }}>Kamdhenu Warehouse &amp; Storage</h2>
-              <p style={{ color: 'var(--text-secondary)', marginBottom: '1rem' }}>
-                Spacious industrial warehousing and material storage solutions in Jhagadia, Gujarat, supporting bulk inventory, construction materials, and logistics operations.
-              </p>
-              <ul style={{ margin: '0 0 1.25rem', paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.65 }}>
-                <li>Organized yard &amp; covered storage capacity</li>
-                <li>Convenient access near Rajpipla Rd, Jhagadia</li>
-                <li>Suitable for industrial &amp; construction stock</li>
-                <li>Flexible short-term and long-term arrangements</li>
-              </ul>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
-                <Link href="/contact" className="btn btn-primary">
-                  Enquire About Warehouse
-                </Link>
-              </div>
-            </div>
-            <img
-              src="/images/shuttering/Stacked%20Blue%20Steel%20Trusses%20in%20Warehouse.png"
-              alt="Kamdhenu Warehouse & Storage — Jhagadia, Gujarat"
-              style={{ width: '100%', height: '100%', minHeight: '280px', objectFit: 'cover', display: 'block' }}
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-surface" style={{ borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)' }}>
+      {/* ==================== CORE PILLARS ==================== */}
+      <section className="section" style={{ background: '#141738', color: '#f4f7fb' }}>
         <div className="container">
-          <h2 style={{ marginTop: 0, marginBottom: '0.5rem' }}>Why Choose {COMPANY.name}</h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '680px', margin: '0 0 1.75rem' }}>
-            Built on long-term reliability, transparent specifications, and responsive local support.
-          </p>
+          <Reveal>
+            <h2 style={{ fontSize: '2rem', margin: '0 0 1.75rem', color: '#ffffff' }}>
+              Why Work With {COMPANY.name}
+            </h2>
+          </Reveal>
           <div className="grid-3">
-            <div className="card">
-              <h3 style={{ marginTop: 0, fontSize: '1.15rem' }}>Established Since 1975</h3>
-              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                Nearly five decades of experience serving construction contractors, infrastructure projects, and industrial buyers across Gujarat.
-              </p>
-            </div>
-            <div className="card">
-              <h3 style={{ marginTop: 0, fontSize: '1.15rem' }}>Quality &amp; Transparency</h3>
-              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                Clear brochure-reported silica sand composition (97.90% SiO₂) and maintained, pre-inspected shuttering materials before dispatch.
-              </p>
-            </div>
-            <div className="card">
-              <h3 style={{ marginTop: 0, fontSize: '1.15rem' }}>Flexible Supply &amp; Rentals</h3>
-              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                Bulk truck loads, bagged silica sand, and daily, weekly, or monthly rental plans with delivery and pickup support from Jhagadia.
-              </p>
-            </div>
+            {PILLARS.map((item, idx) => (
+              <Reveal key={item.num} delay={idx * 80}>
+                <div
+                  style={{
+                    height: '100%',
+                    background: 'rgba(255,255,255,0.06)',
+                    border: '1px solid rgba(65,171,225,0.22)',
+                    borderRadius: '20px',
+                    padding: '2rem',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '8px',
+                      background: '#00A0E3',
+                      color: '#ffffff',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontWeight: 700,
+                      fontSize: '0.82rem',
+                      marginBottom: '1rem',
+                    }}
+                  >
+                    {item.num}
+                  </div>
+                  <h3 style={{ margin: '0 0 0.6rem', fontSize: '1.2rem', color: '#ffffff' }}>
+                    {item.title}
+                  </h3>
+                  <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.95rem' }}>
+                    {item.desc}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section" style={{ position: 'relative', overflow: 'hidden' }}>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1200 500"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            pointerEvents: 'none',
-            zIndex: 0,
-          }}
-        >
-          <defs>
-            <pattern id="industriesGrid" width="52" height="52" patternUnits="userSpaceOnUse">
-              <path d="M 52 0 L 0 0 0 52" stroke="#14539a" strokeOpacity="0.04" strokeWidth="1" />
-            </pattern>
-          </defs>
-          <rect width="1200" height="500" fill="url(#industriesGrid)" />
-          <circle cx="160" cy="120" r="180" fill="#dbeafe" fillOpacity="0.35" />
-          <circle cx="1040" cy="360" r="190" fill="#fef3c7" fillOpacity="0.35" />
-        </svg>
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <h2 style={{ marginTop: 0, marginBottom: '0.5rem' }}>Industries &amp; Projects We Serve</h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '680px', margin: '0 0 1.75rem' }}>
-            From regional infrastructure builds to specialized industrial manufacturing, our two divisions support diverse project requirements.
-          </p>
-          <div className="grid-4">
-            <div className="card">
-              <h3 style={{ marginTop: 0, fontSize: '1.05rem' }}>Construction &amp; Civil</h3>
-              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                Graded silica sand for concrete, plastering, and mortars alongside shuttering props and slab formwork rentals.
-              </p>
-            </div>
-            <div className="card">
-              <h3 style={{ marginTop: 0, fontSize: '1.05rem' }}>Industrial &amp; Foundry</h3>
-              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                High-purity silica sand (97.90% SiO₂ reported) with custom grain sizing for industrial and process applications.
-              </p>
-            </div>
-            <div className="card">
-              <h3 style={{ marginTop: 0, fontSize: '1.05rem' }}>Commercial &amp; Residential</h3>
-              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                Cuplock systems, adjustable jacks, and clamps for multi-storey slab, beam, and column support.
-              </p>
-            </div>
-            <div className="card">
-              <h3 style={{ marginTop: 0, fontSize: '1.05rem' }}>Bulk &amp; Site Contractors</h3>
-              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                Reliable bulk truck loads, bagged supply, and flexible daily, weekly, or monthly rental schedules.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="section section-surface"
-        style={{
-          backgroundImage:
-            "linear-gradient(135deg, rgba(248, 250, 252, 0.92) 0%, rgba(241, 245, 249, 0.88) 100%), url('/images/shuttering/Blue%20Steel%20Scaffolding%20Stack.png')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
-      >
+      {/* ==================== INDUSTRIES WE SERVE ==================== */}
+      <section className="section">
         <div className="container">
-          <h2 style={{ marginTop: 0 }}>Visit or Contact Our Team</h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '640px' }}>
-            <strong>Address:</strong> {COMPANY.address}
-          </p>
-          <ContactActions />
+          <Reveal>
+            <span className="badge" style={{ marginBottom: '0.65rem' }}>Sectors</span>
+            <h2 style={{ fontSize: '2rem', margin: '0 0 0.5rem' }}>
+              Industries &amp; Projects We Serve
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', maxWidth: '680px', margin: '0 0 2rem' }}>
+              From regional infrastructure builds to specialized industrial
+              manufacturing, our divisions support diverse project requirements.
+            </p>
+          </Reveal>
+          <div className="grid-4">
+            {INDUSTRIES.map((ind, idx) => (
+              <Reveal key={ind.title} delay={idx * 70}>
+                <div className="card" style={{ height: '100%', borderRadius: '18px' }}>
+                  <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.08rem', color: '#141738' }}>
+                    {ind.title}
+                  </h3>
+                  <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                    {ind.desc}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== VISIT OR CONTACT ==================== */}
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <Reveal>
+            <div
+              style={{
+                background: 'linear-gradient(145deg, #141738 0%, #2b266d 100%)',
+                color: '#ffffff',
+                borderRadius: '24px',
+                padding: '3rem 2.5rem',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '1.5rem',
+              }}
+            >
+              <div style={{ maxWidth: '620px' }}>
+                <h2 style={{ margin: '0 0 0.6rem', fontSize: '1.85rem' }}>
+                  Visit or Contact Our Team
+                </h2>
+                <p style={{ margin: 0, color: '#cbd5e1' }}>
+                  <strong>Address:</strong> {COMPANY.address}
+                </p>
+              </div>
+              <ContactActions dark />
+            </div>
+          </Reveal>
         </div>
       </section>
     </>
